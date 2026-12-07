@@ -1,0 +1,46 @@
+/*@import url(https://fonts.googleapis.com/css2?family=Verdana:ital,wght@0,400;0,700;1,400;1,700&display=swap);*/
+* {
+    text-align: center;
+    font-family: monospace;
+}
+
+
+#sheepButton {
+    font-size: 120px;
+    border-radius: 100px;
+}
+main {
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  height: 600px;
+}
+section.buttonSection {
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+}
+section.middleSection {
+    background-color: yellow;
+}
+section.upgradeSection {
+    background-color: blue;
+}
+section.sellSection {
+    height:auto;
+    background-color: green;
+}
+table {
+    width: 100%;
+}
+td div {
+    border: 3px solid black;
+}
+section.upgradeSection div {
+    transition: 0.5s;
+}
+section.upgradeSection div:hover {
+    transform:scale(1.01);
+}
