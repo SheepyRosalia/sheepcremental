@@ -8,6 +8,11 @@
 #sheepButton {
     font-size: 120px;
     border-radius: 100px;
+    transition: 0.5s;
+}
+#sheepButton:hover {
+    cursor: pointer;
+    transform:scale(1.02);
 }
 main {
   display: grid;
@@ -25,11 +30,16 @@ section.buttonSection {
 section.middleSection {
     background-color: yellow;
 }
+div.rightBlock {
+    height: 600px;
+}
 section.upgradeSection {
     background-color: blue;
+    overflow: auto;
+    height: 90%;
 }
 section.sellSection {
-    height:auto;
+    height:10%;
     background-color: green;
 }
 table {
@@ -38,9 +48,13 @@ table {
 td div {
     border: 3px solid black;
 }
-section.upgradeSection div {
+section.upgradeSection div, section.sellSection div {
     transition: 0.5s;
 }
-section.upgradeSection div:hover {
+section.upgradeSection div:hover,  section.sellSection div:hover {
     transform:scale(1.01);
+    cursor: pointer;
+}
+#sellButton {
+    font-size: xx-large;
 }

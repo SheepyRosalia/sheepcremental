@@ -15,6 +15,7 @@
             <button type="button" id="sheepButton">🐑</button>
             <div>
                 <p>Wool: <span id='woolAmt'>0</span></p>
+                <p>Coins: <span id='coinAmt'>0</span></p>
             </div>
         </section>
 
@@ -28,7 +29,7 @@
                 <tr>
                     <td>
                         <div class="upgrade" id="buySheep">
-                            <h2>Sheep -- <span id='sheepCost'>20</span></h2>
+                            <h2>Sheep -- <span id='sheepCostDisplay'>20</span></h2>
                         </div>
                     </td>
                 </tr>
@@ -43,9 +44,12 @@
         </section>
 
         <section class="sellSection">
-            <button type="button" id="sellWool">Sell Wool</button>
+            <div id="sellButton">
+                Sell Wool
+            </div>
         </section>
         </div>
     </main>
+    <script src="game.js" defer></script>
 </body>
 </html>
