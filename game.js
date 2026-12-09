@@ -3,34 +3,52 @@ const game = {
     coins: 0,
     sheep: 1,
     click: 1,
-    shears: 1,
+    shears: 0,
     shepherds: 0,
-    sheepPrice: 20,
-    convRate: 0.5
+    shearsPrice: 20,
+    sheepPrice: 100,
+    convRate: 0.25
 };
+let lastClick = 0
 let woolAmt = document.getElementById('woolAmt');
 let coinAmt = document.getElementById('coinAmt');
-let buySheep = document.getElementById('buySheep');
 let sheepCostDisplay = document.getElementById('sheepCostDisplay');
+let shearsCostDisplay = document.getElementById('shearsCostDisplay');
+const buyShears = document.getElementById('buyShears');
+const buySheep = document.getElementById('buySheep')
 const sheepButton = document.getElementById('sheepButton');
 const sellButton = document.getElementById('sellButton');
 
 function upd(){
-    woolAmt.textContent = Math.round(game.wool);
-    coinAmt.textContent = Math.round(game.coins)
+    woolAmt.textContent = Math.floor(game.wool);
+    coinAmt.textContent = Math.floor(game.coins);
+    shearsCostDisplay.textContent = game.shearsPrice;
+    sheepCostDisplay.textContent = game.sheepPrice;
 };
 
 sheepButton.onclick = function(){
-    game.wool += game.click * game.sheep * game.shears
-    upd()
+    if (Date.now() - lastClick < 50) return
+    lastClick = Date.now();
+    game.wool += (game.click + game.shears) * game.sheep;
+    upd();
 };
-buySheep.onclick = function(){
+buyShears.onclick = function() {
+    if (game.coins >= game.shearsPrice) {
+        game.shears++
+        game.coins -= game.shearsPrice
+        game.shearsPrice = Math.floor(game.shearsPrice * 1.5)
+        upd()
+    }
+    else {
+        console.log('Not enough currency.')
+    };
+};
+buySheep.onclick = function() {
     if (game.coins >= game.sheepPrice) {
         game.sheep += 1
         game.coins -= game.sheepPrice
-        game.sheepPrice = Math.round(game.sheepPrice * 1.2)
+        game.sheepPrice = Math.floor(game.sheepPrice * 1.5)
         upd()
-        sheepCostDisplay.textContent = game.sheepPrice
     }
     else {
         console.log('Not enough currency.')
@@ -41,3 +59,6 @@ sellButton.onclick = function() {
     game.wool = 0
     upd()
 };
+
+
+upd()
