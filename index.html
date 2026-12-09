@@ -7,49 +7,40 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>The Sheepcremental Game</h1>
-    </header>
-    <main>
-        <section class="buttonSection">
-            <button type="button" id="sheepButton">🐑</button>
-            <div>
-                <p>Wool: <span id='woolAmt'>0</span></p>
-                <p>Coins: <span id='coinAmt'>0</span></p>
+    <div id="mobileWarning"><p>The sheep need more space!<br>Please play on desktop!<br>🐑🩷</p></div>
+    <div id="gameWrapper">
+        <main>
+            <section class="buttonSection">
+                <button type="button" id="sheepButton"><img src='sheepIcon.png'></button>
+                <div>
+                    <p>Wool: <span id='woolAmt'>0</span></p>
+                    <p>Coins: <span id='coinAmt'>0</span></p>
+                </div>
+            </section>
+
+            <section class="middleSection">
+                
+            </section>
+
+            <div class="rightBlock">
+            <section class="upgradeSection">
+                <div class="upgrade" id="buyShears">
+                    <h2>Shears -- <span id='shearsCostDisplay'>20</span></h2>
+                </div>
+
+                <div class="upgrade" id="buySheep">
+                    <h2>Sheep -- <span id='sheepCostDisplay'>100</span></h2>
+                </div>
+            </section>
+
+            <section class="sellSection">
+                <div id="sellButton">
+                    <h2>Sell Wool</h2>
+                </div>
+            </section>
             </div>
-        </section>
-
-        <section class="middleSection">
-            
-        </section>
-
-        <div class="rightBlock">
-        <section class="upgradeSection">
-            <table>
-                <tr>
-                    <td>
-                        <div class="upgrade" id="buySheep">
-                            <h2>Sheep -- <span id='sheepCostDisplay'>20</span></h2>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="upgrade" id="buyShears">
-                            <h2>Shears -- 100</h2>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-        </section>
-
-        <section class="sellSection">
-            <div id="sellButton">
-                Sell Wool
-            </div>
-        </section>
-        </div>
-    </main>
-    <script src="game.js" defer></script>
+        </main>
+        <script src="game.js" defer></script>
+    </div>
 </body>
 </html>

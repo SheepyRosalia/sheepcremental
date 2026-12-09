@@ -1,26 +1,36 @@
-/*@import url(https://fonts.googleapis.com/css2?family=Verdana:ital,wght@0,400;0,700;1,400;1,700&display=swap);*/
 * {
     text-align: center;
     font-family: monospace;
+    box-sizing: border-box;
 }
-
-
+#gameWrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
 #sheepButton {
-    font-size: 120px;
     border-radius: 100px;
-    transition: 0.5s;
+    background: peachpuff;
+    border: none;
 }
-#sheepButton:hover {
-    cursor: pointer;
-    transform:scale(1.02);
+body {
+    margin: 0;
+    height: 100%;
 }
 main {
-  display: grid;
-  grid-template-columns: 30% 40% 30%;
-  height: 600px;
+    display: grid;
+    grid-template-columns: 30% 40% 30%;
+    flex: 1;
+    border: solid brown 4px;
+}
+section.buttonSection, section.middleSection {
+    border-right: solid brown 4px;
+}
+section.sellSection {
+    border-top: solid brown 4px;
 }
 section.buttonSection {
-    background-color: red;
+    background-color: pink;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -28,33 +38,74 @@ section.buttonSection {
     font-size: 30px;
 }
 section.middleSection {
-    background-color: yellow;
+    background-color: #48AE46;
 }
 div.rightBlock {
-    height: 600px;
+    height: 100%;
 }
 section.upgradeSection {
-    background-color: blue;
+    background-color: #EEDA9C;
     overflow: auto;
-    height: 90%;
+    height: 85%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+div.upgrade {
+    border: solid 3px black;
+    width: 95%;
+    margin-top: 5px;
+    background-color: palegoldenrod;
 }
 section.sellSection {
-    height:10%;
-    background-color: green;
+    height:15%;
+    background-color: #EEDA9C;
 }
-table {
-    width: 100%;
+#sellButton {
+    background-color: palegreen;
 }
-td div {
-    border: 3px solid black;
-}
-section.upgradeSection div, section.sellSection div {
+#sheepButton, #sellButton, div.upgrade {
     transition: 0.5s;
+    user-select: none;
 }
-section.upgradeSection div:hover,  section.sellSection div:hover {
+#sheepButton:hover, #sellButton:hover, div.upgrade:hover {
+    filter: brightness(0.92);
     transform:scale(1.01);
     cursor: pointer;
 }
-#sellButton {
-    font-size: xx-large;
+div.upgrade:active,  #sellButton:active, #sheepButton:active {
+    transform:scale(0.98);
+    cursor: pointer;
+    transition: 0.02s;
+}
+section.sellSection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+section.sellSection div {
+    border: solid 3px black;
+    width: 95%;
+}
+
+
+#mobileWarning {
+    display: none;
+}
+@media (max-width: 768px) {
+    #gameWrapper {
+        display: none;
+    }
+    #mobileWarning {
+        display:flex;
+        min-height: 100vh;
+        color: white;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+    }
+    body {
+        background-color: black;
+        margin: 0;
+    }
 }
