@@ -87,6 +87,9 @@ section.sellSection div {
     border: solid 3px black;
     width: 95%;
 }
+div.buyFail {
+    background-color: #D72E2E;
+}
 
 
 #mobileWarning {
