@@ -39,6 +39,14 @@ section.buttonSection {
 }
 section.middleSection {
     background-color: #48AE46;
+    position:relative;
+    overflow: hidden;
+}
+.middleEntity {
+    position:absolute;
+    user-select: none;
+    pointer-events: none;
+    font-size: 45px;
 }
 div.rightBlock {
     height: 100%;
