@@ -2,7 +2,7 @@
 ## WIP
 
 ## TO-DO
-- [ ] spawn little sheep and shepherds into middle section with random coordinates
+- [x] spawn little sheep and shepherds into middle section with random coordinates
 - [ ] localstorage
 - [ ] crafting items for buffs
 - [ ] little icons for coins and wool
@@ -14,3 +14,5 @@
 - [ ] hide future upgrades before reaching a certain coin threshold 
 - [ ] more idle earnings: eg. barn, pasture, shrine
 - [ ] random buff events
+
+"Cheated wool makes itchy sweaters" - if i add achievements or something make this be the description

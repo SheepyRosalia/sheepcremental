@@ -5,9 +5,10 @@ const game = {
     click: 1,
     shears: 0,
     shepherds: 0,
+    shepherdMulti: 1,
     shearsPrice: 20,
     sheepPrice: 100,
-    shepherdPrice: 500,
+    shepherdPrice: 750,
     convRate: 0.25
 };
 let lastClick = 0
@@ -16,6 +17,7 @@ let coinAmt = document.getElementById('coinAmt');
 let sheepCostDisplay = document.getElementById('sheepCostDisplay');
 let shearsCostDisplay = document.getElementById('shearsCostDisplay');
 let shepherdCostDisplay = document.getElementById('shepherdCostDisplay');
+const middleSection = document.getElementById('middleSection');
 const buyShears = document.getElementById('buyShears');
 const buySheep = document.getElementById('buySheep');
 const buyShepherd = document.getElementById('buyShepherd');
@@ -33,8 +35,20 @@ function buyFail(btn) {
     console.log('Not enough currency.');
     btn.classList.add('buyFail');
     setTimeout(() => {
-        btn.classList.remove('buyFail')
+        btn.classList.remove('buyFail');
     }, 125);
+};
+let i = 0;
+function spawnEntity(emoji) {
+    if (i < 50) {
+    const entity = document.createElement('div');
+    entity.textContent = emoji;
+    entity.classList.add('middleEntity');
+    entity.style.top = Math.random() * 85 + '%';
+    entity.style.left = Math.random() * 85 + '%';
+    middleSection.appendChild(entity);
+    i++;
+    };
 };
 
 sheepButton.onclick = function(){
@@ -59,6 +73,7 @@ buySheep.onclick = function() {
         game.sheep++;
         game.coins -= game.sheepPrice;
         game.sheepPrice = Math.floor(game.sheepPrice * 1.5);
+        spawnEntity('🐑');
         upd();
     }
     else {
@@ -70,6 +85,8 @@ buyShepherd.onclick = function() {
         game.shepherds++;
         game.coins -= game.shepherdPrice;
         game.shepherdPrice = Math.floor(game.shepherdPrice * 1.25);
+        if (game.shepherds === 15) game.shepherdMulti = 3
+        spawnEntity('👩‍🌾');
         upd();
     }
     else {
@@ -82,8 +99,9 @@ sellButton.onclick = function() {
     upd();
 };
 setInterval(() => {
-    game.wool += (5 * game.shepherds * game.sheep) * 0.1;
+    game.wool += game.shepherds * game.sheep * game.shepherdMulti;
     upd();
 }, 100);
 
+spawnEntity('🐑');
 upd();
