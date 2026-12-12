@@ -128,8 +128,7 @@ const game = {
         game.stats.wool += (game.stats.click + game.shears.count) * game.sheep.count;
         upd();
     };
-
-    function purchase(item, scale, btn, emoji) {
+    function purchase(item, scale, btn, emoji = null) {
         if (game.stats.coins >= item.price) {
             item.count++;
             game.stats.coins -= item.price;
@@ -143,26 +142,22 @@ const game = {
             return false;
         };
     };
+    function milestones(building, belowBuilding = null) {
+        if (building.count > 0 && building.count % 5 == 0) building.multiplier += 0.25;
+        if (belowBuilding && building.count > 0 && building.count % 15 == 0) belowBuilding.multiplier += 1;
+    };
 
 // Buttons
     buyShears.onclick = () => purchase(game.shears, 1.5, buyShears);
     buySheep.onclick = () => purchase(game.sheep, 1.5, buySheep, '🐑');
     buyShepherd.onclick = () => {
-        if (purchase(game.shepherd, 1.25, buyShepherd, '👩‍🌾')){
-        if (game.shepherd.count > 0 && game.shepherd.count % 15 == 0) game.shepherd.multiplier += 2.5;
-        };
+        if (purchase(game.shepherd, 1.35, buyShepherd, '👩‍🌾')) milestones(game.shepherd);
     };
     buyBarn.onclick = () => {
-        if (purchase(game.barn, 1.5, buyBarn)) {
-            if (game.barn.count > 0 && game.barn.count % 5 == 0 ) game.shepherd.multiplier += 1.25;
-            if (game.barn.count > 0 && game.barn.count % 15 == 0 ) game.barn.multiplier += 2.5;
-        };
+        if (purchase(game.barn, 1.5, buyBarn)) milestones(game.barn, game.shepherd);
     };
     buyPasture.onclick = () => {
-        if (purchase(game.pasture, 1.5, buyPasture)) {
-            if (game.pasture.count > 0 && game.pasture.count % 5 == 0 ) game.shepherd.multiplier += 2.5;
-            if (game.pasture.count > 0 && game.pasture.count % 15 == 0 ) game.pasture.multiplier += 3;
-        };
+        if (purchase(game.pasture, 1.5, buyPasture)) milestones(game.pasture, game.barn);
     };
 
     sellButton.onclick = function() {
@@ -175,15 +170,9 @@ const game = {
 // Idles
     setInterval(() => {
         game.stats.wool += game.shepherd.count * game.sheep.count * game.shepherd.multiplier;
-        upd();
-    }, 100);
-
-    setInterval(() => {
         game.stats.wool += 10 * game.barn.count * game.sheep.count * game.barn.multiplier;
-    }, 100);
-
-    setInterval(() => {
         game.stats.wool += 100 * game.pasture.count * game.sheep.count * game.pasture.multiplier;
+        upd();
     }, 100);
 
 // Load
