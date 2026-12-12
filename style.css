@@ -1,3 +1,4 @@
+/* GLOBAL */
 * {
     text-align: center;
     font-family: monospace;
@@ -8,11 +9,6 @@
     flex-direction: column;
     height: 100dvh;
 }
-#sheepButton {
-    border-radius: 100px;
-    background: peachpuff;
-    border: none;
-}
 body {
     margin: 0;
     height: 100%;
@@ -22,12 +18,19 @@ main {
     grid-template-columns: 30% 40% 30%;
     flex: 1;
     border: solid brown 4px;
+    min-height: 0;
 }
-section.buttonSection, section.middleSection {
-    border-right: solid brown 4px;
+#mobileWarning {
+    display: none;
 }
-section.sellSection {
-    border-top: solid brown 4px;
+
+
+
+/* LEFT */
+#sheepButton {
+    border-radius: 100px;
+    background: peachpuff;
+    border: none;
 }
 section.buttonSection {
     background-color: pink;
@@ -37,6 +40,14 @@ section.buttonSection {
     align-items: center;
     font-size: 30px;
 }
+
+
+
+
+
+
+
+/* MIDDLE */
 section.middleSection {
     background-color: #48AE46;
     position:relative;
@@ -48,8 +59,32 @@ section.middleSection {
     pointer-events: none;
     font-size: 45px;
 }
+
+
+
+
+
+/* RIGHT */
+section.sellSection {
+    border-top: solid brown 4px;
+}
+#sellButton {
+    background-color: palegreen;
+}
+section.sellSection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height:15%;
+    background-color: #EEDA9C;
+}
+section.sellSection div {
+    border: solid 3px black;
+    width: 95%;
+}
 div.rightBlock {
     height: 100%;
+    min-height: 0
 }
 section.upgradeSection {
     background-color: #EEDA9C;
@@ -59,19 +94,33 @@ section.upgradeSection {
     flex-direction: column;
     align-items: center;
 }
+section.upgradeSection::-webkit-scrollbar {
+    display: none;
+}
 div.upgrade {
     border: solid 3px black;
     width: 95%;
     margin-top: 5px;
     background-color: palegoldenrod;
+    padding: 0px 20px
 }
-section.sellSection {
-    height:15%;
-    background-color: #EEDA9C;
+div.upgrade h1 {
+    float: left;
 }
-#sellButton {
-    background-color: palegreen;
+div.upgradeStats {
+    float: right;
+    display: flex;
+    flex-direction: column;
 }
+
+
+
+
+/* SHARED */
+section.buttonSection, section.middleSection {
+    border-right: solid brown 4px;
+}
+
 #sheepButton, #sellButton, div.upgrade {
     transition: 0.5s;
     user-select: none;
@@ -86,23 +135,33 @@ div.upgrade:active,  #sellButton:active, #sheepButton:active {
     cursor: pointer;
     transition: 0.02s;
 }
-section.sellSection {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-section.sellSection div {
-    border: solid 3px black;
-    width: 95%;
-}
 div.buyFail {
     background-color: #D72E2E;
 }
 
-
-#mobileWarning {
-    display: none;
+/* HIDEY STUFF */
+#buyBarn,
+#buyPasture {
+    opacity: 0;
+    transform: translateY(15) scale(0.95);
+    pointer-events: none;
+    max-height: 0;
+    margin-top: 0;
+    border-width: 0;
+    overflow: hidden;
 }
+#buyBarn.show,
+#buyPasture.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events:all;
+    max-height: 150px;
+    margin-top: 5px;
+    border: solid 3px black;
+}
+
+
+/* MOBILE */
 @media (max-width: 768px) {
     #gameWrapper {
         display: none;
