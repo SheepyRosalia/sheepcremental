@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sheepcremental</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="sheepIcon.png">
+    <link rel="icon" type="image/png" href="images/sheepIcon.png">
 </head>
 <body>
     <div id="mobileWarning"><p>The sheep need more space!<br>Please play on desktop!<br>🐑🩷</p></div>
     <div id="gameWrapper">
         <main>
             <section class="buttonSection">
-                <button type="button" id="sheepButton"><img src='sheepIcon.png'></button>
+                <button type="button" id="sheepButton"><img src='images/sheepIcon.png'></button>
                 <div>
                     <p>🧶 <span id='woolAmt'></span></p>
+                    <p id="wpsLine"><span id='wpsDisplay'></span>/s</p>
                     <p>🪙 <span id='coinAmt'></span></p>
                 </div>
             </section>
@@ -42,7 +43,14 @@
                 </div>
 
                 <div class="upgrade" id="buyShepherd">
+                    <div>
                     <h1>👩‍🌾 Shepherd</h1>
+                    <p title="Every 5: +0.25x to this upgrade">
+                        <span class='multi'></span>
+                        x • ↑ in
+                        <span class='untilSelf'></span>
+                    </p>
+                    </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='shepherdCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='shepherdOwned'></span></p>
@@ -50,7 +58,15 @@
                 </div>
 
                 <div class="upgrade hiddenupgrade" id="buyBarn">
+                    <div>
                     <h1>🛖 Barn</h1>
+                    <p title="Every 5: +0.25x to this upgrade • Every 15: +1x to the previous upgrade"> 
+                        <span class='multi'></span>
+                        x • ↑ in
+                        <span class='untilSelf'></span>
+                        • 👩‍🌾 in <span class='untilBelow'></span>
+                    </p>
+                    </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='barnCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='barnOwned'></span></p>
@@ -58,10 +74,34 @@
                 </div>
 
                 <div class="upgrade hiddenupgrade" id="buyPasture">
+                    <div>
                     <h1>☘️ Pasture</h1>
+                    <p title="Every 5: +0.25x to this upgrade • Every 15: +1x to the previous upgrade">
+                        <span class='multi'></span>
+                        x • ↑ in
+                        <span class='untilSelf'></span>
+                        • 🛖 in <span class='untilBelow'></span>
+                    </p>
+                    </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='pastureCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='pastureOwned'></span></p>
+                    </div>
+                </div>
+
+                <div class="upgrade hiddenupgrade" id="buyShrine">
+                    <div>
+                    <h1>⛩️ Shrine</h1>
+                    <p title="Every 5: +0.25x to this upgrade • Every 15: +1x to the previous upgrade">
+                        <span class='multi'></span>
+                        x • ↑ in
+                        <span class='untilSelf'></span>
+                        • ☘️ in <span class='untilBelow'></span>
+                    </p>
+                    </div>
+                    <div class="upgradeStats">
+                        <p>Cost: <span id='shrineCostDisplay'></span>🪙</p>
+                        <p>Owned: <span id='shrineOwned'></span></p>
                     </div>
                 </div>
             </section>

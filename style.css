@@ -17,7 +17,7 @@ main {
     display: grid;
     grid-template-columns: 30% 40% 30%;
     flex: 1;
-    border: solid brown 4px;
+    border: solid #5C3A21 4px;
     min-height: 0;
 }
 #mobileWarning {
@@ -30,15 +30,23 @@ main {
 #sheepButton {
     border-radius: 100px;
     background: peachpuff;
-    border: none;
+    border: solid 1px palevioletred;
+    box-shadow: 0 5px 0 rgba(120,60,70,0.2);
 }
 section.buttonSection {
     background-color: pink;
+    background-image: url(images/picnic.png);
+    background-repeat: repeat;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     font-size: 30px;
+}
+#wpsLine {
+    font-size: 18px;
+    margin: -20px;
+    color: rgba(0,0,0,0.4)
 }
 
 
@@ -50,14 +58,27 @@ section.buttonSection {
 /* MIDDLE */
 section.middleSection {
     background-color: #48AE46;
+    background-image: url('images/grass.png');
+    background-repeat: repeat;
     position:relative;
     overflow: hidden;
 }
+section.middleSection::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 6px dashed #6E472B;
+    outline: 3px solid #5C3A21;
+    outline-offset: -4px;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
 .middleEntity {
     position:absolute;
     user-select: none;
     pointer-events: none;
-    font-size: 45px;
+    font-size: 30px;
 }
 
 
@@ -66,7 +87,7 @@ section.middleSection {
 
 /* RIGHT */
 section.sellSection {
-    border-top: solid brown 4px;
+    border-top: solid #5C3A21 4px;
 }
 #sellButton {
     background-color: palegreen;
@@ -76,7 +97,6 @@ section.sellSection {
     align-items: center;
     justify-content: center;
     height:15%;
-    background-color: #EEDA9C;
 }
 section.sellSection div {
     border: solid 3px black;
@@ -84,10 +104,11 @@ section.sellSection div {
 }
 div.rightBlock {
     height: 100%;
-    min-height: 0
+    min-height: 0;
+    background-image: url(images/wood.png);
+    background-repeat: repeat;
 }
 section.upgradeSection {
-    background-color: #EEDA9C;
     overflow: auto;
     height: 85%;
     display: flex;
@@ -98,17 +119,19 @@ section.upgradeSection::-webkit-scrollbar {
     display: none;
 }
 div.upgrade {
-    border: solid 3px black;
+    border: solid 3px #5C3A21;
     width: 95%;
     margin-top: 5px;
     background-color: palegoldenrod;
-    padding: 0px 20px
+    padding: 0px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-div.upgrade h1 {
-    float: left;
+.upgradeLeft h1 {
+    text-align: left;
 }
 div.upgradeStats {
-    float: right;
     display: flex;
     flex-direction: column;
 }
@@ -118,7 +141,7 @@ div.upgradeStats {
 
 /* SHARED */
 section.buttonSection, section.middleSection {
-    border-right: solid brown 4px;
+    border-right: solid #5C3A21 4px;
 }
 
 #sheepButton, #sellButton, div.upgrade {
@@ -155,7 +178,6 @@ div.buyFail {
     pointer-events:all;
     max-height: 150px;
     margin-top: 5px;
-    border: solid 3px black;
 }
 
 
