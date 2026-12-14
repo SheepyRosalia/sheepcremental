@@ -126,7 +126,7 @@ const game = {
         };
 
         function updateBuff(upgrade, btn) {
-            btn.querySelector('.multi').textContent = upgrade.multiplier;
+            btn.querySelector('.multi').textContent = Number(upgrade.multiplier.toFixed(2));
             btn.querySelector('.untilSelf').textContent = 5 - (upgrade.count % 5);
             const belowEl = btn.querySelector('.untilBelow');
             if (belowEl) belowEl.textContent = 15 - (upgrade.count % 15);
@@ -165,8 +165,8 @@ const game = {
         };
 
         function milestones(upgrade, belowUpgrade = null) {
-            if (upgrade.count > 0 && upgrade.count % 5 == 0) upgrade.multiplier += 0.25;
-            if (belowUpgrade && upgrade.count > 0 && upgrade.count % 15 == 0) belowUpgrade.multiplier += 1;
+            if (upgrade.count > 0 && upgrade.count % 5 == 0) upgrade.multiplier *= 1.25;
+            if (belowUpgrade && upgrade.count > 0 && upgrade.count % 15 == 0) belowUpgrade.multiplier *= 1.5;
             upd();
         };
 
