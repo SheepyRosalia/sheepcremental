@@ -52,7 +52,7 @@ const game = {
     // Owned
         let shearsOwned = document.getElementById('shearsOwned');
         let sheepOwned = document.getElementById('sheepOwned');
-        let shepherdOwned = document.getElementById('shepherdOwned');;
+        let shepherdOwned = document.getElementById('shepherdOwned');
         let barnOwned = document.getElementById('barnOwned');
         let pastureOwned = document.getElementById('pastureOwned');
         let shrineOwned = document.getElementById('shrineOwned');
@@ -69,6 +69,33 @@ const game = {
         const buyShrine = document.getElementById('buyShrine');
 
 // Functions
+    // Local Storage
+        function saveGame() {
+            localStorage.setItem('SheepcrementalSave', JSON.stringify(game))
+        };
+        function loadGame() {
+            const save = JSON.parse(localStorage.getItem('SheepcrementalSave'));
+            if (!save) return;
+            for (const key in game) {
+                if (save[key]) {
+                    Object.assign(game[key], save[key]);
+                };
+            };
+            middleSection.querySelectorAll('.middleEntity').forEach(el => el.remove());
+            let sheepToLoad = Math.min(game.sheep.count, 50);
+            let shepherdToLoad = Math.min(game.shepherd.count, 25);
+            for (let i = 0; i < sheepToLoad; i++) spawnEntity('🐑', true);
+            for (let i = 0; i < shepherdToLoad; i++) spawnEntity('👩‍🌾', true);
+            upd();
+        };
+        function resetSave() {
+            window.removeEventListener('beforeunload', saveGame)
+            localStorage.removeItem('SheepcrementalSave');
+            location.reload();
+        };
+
+
+
     // Display
         function upd(){
             woolAmt.textContent = formatNum(game.stats.wool);
@@ -110,7 +137,7 @@ const game = {
             if (tier >= SUFFIXES.length) return n.toExponential(2).replace('+', '');
             const scaled = n / Math.pow(10, tier * 3);
             return Number(scaled.toFixed(2)) + ' ' + SUFFIXES[tier];
-        }
+        };
 
         function checkUnlock(upgrade, btn, threshold) {
             if (game.stats.coins >= threshold) upgrade.unlocked = true;
@@ -135,17 +162,17 @@ const game = {
 
 
     // Sheepfold Visuals
-        let i = 0;
-        function spawnEntity(emoji) {
-            if (i < 75) {
+        function spawnEntity(emoji, force = false) {
+            if (!force) {
+                if (emoji === '🐑' && game.sheep.count >= 50) return;
+                if (emoji === '👩‍🌾' && game.shepherd.count >= 25) return;
+            };
             const entity = document.createElement('div');
             entity.textContent = emoji;
             entity.classList.add('middleEntity');
-            entity.style.top = (8 + Math.random() * 75) + '%';
-            entity.style.left = (8 + Math.random() * 75) + '%';
+            entity.style.top = `${8 + Math.random() * 75}%`;
+            entity.style.left = `${8 + Math.random() * 75}%`;
             middleSection.appendChild(entity);
-            i++;
-            };
         };
 
     // Buying & Math
@@ -155,7 +182,6 @@ const game = {
                 game.stats.coins -= item.price;
                 item.price = Math.floor(item.price * scale);
                 if (emoji) spawnEntity(emoji);
-                upd();
                 return true;
             }
             else {
@@ -167,7 +193,6 @@ const game = {
         function milestones(upgrade, belowUpgrade = null) {
             if (upgrade.count > 0 && upgrade.count % 5 == 0) upgrade.multiplier *= 1.25;
             if (belowUpgrade && upgrade.count > 0 && upgrade.count % 15 == 0) belowUpgrade.multiplier *= 1.5;
-            upd();
         };
 
         function getWPT() {
@@ -217,7 +242,17 @@ const game = {
         game.stats.wool += getWPT();
         upd();
     }, 100);
-
+    setInterval(saveGame, 15000);
+// Save <3
+    window.addEventListener('beforeunload', saveGame)
 // Load
     spawnEntity('🐑');
     upd();
+    loadGame();
+
+console.log(`
+    🐑 Sheepy Cheatsheet
+    • saveGame()    -> Force save
+    • resetSave()   -> Wipe save
+    • game          -> Inspect game state
+`);

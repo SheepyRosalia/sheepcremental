@@ -2,7 +2,6 @@
 ## WIP
 
 ## TO-DO
-- [ ] localstorage
 - [ ] crafting items for buffs
 - [ ] hopefully donation link one day
 - [ ] random buff events
@@ -16,6 +15,8 @@
 - [x] ^ nicer borders
 - [x] more idle earnings: eg. barn, pasture, shrine
 - [x] stat for wool-per-second (collapsible?)
+- [x] localstorage
+
 
 
 "Cheated wool makes itchy sweaters" - if i add achievements or something make this be the description
