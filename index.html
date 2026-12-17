@@ -32,6 +32,11 @@
                         <p>Cost: <span id='shearsCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='shearsOwned'></span></p>
                     </div>
+                    <div class="tip">
+                        <b>✂️ Shears</b><br>
+                        +1 to your clicks<br>
+                        <i>'Because you need to get fleece off somehow...'</i>
+                    </div>
                 </div>
 
                 <div class="upgrade" id="buySheep">
@@ -40,68 +45,112 @@
                         <p>Cost: <span id='sheepCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='sheepOwned'></span></p>
                     </div>
+                    <div class="tip">
+                        <b>🐑 Sheep</b><br>
+                        Multiplies all wool income<br>
+                        <i>'Round, fluffy, bleating constantly.'</i>
+                    </div>
                 </div>
 
                 <div class="upgrade" id="buyShepherd">
                     <div>
                     <h1>👩‍🌾 Shepherd</h1>
-                    <p title="Every 5: 1.25x to this upgrade">
-                        <span class='multi'></span>
-                        x • ↑ in
-                        <span class='untilSelf'></span>
-                    </p>
                     </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='shepherdCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='shepherdOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>👩‍🌾 Shepherd</b><br>
+                        Earns 10 wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span><br>
+                        <i>'Rococo shepherdess caring for her flock.'</i>
                     </div>
                 </div>
 
                 <div class="upgrade hiddenupgrade" id="buyBarn">
                     <div>
                     <h1>🛖 Barn</h1>
-                    <p title="Every 5: 1.25x to this upgrade • Every 15: 1.5x to the previous upgrade"> 
-                        <span class='multi'></span>
-                        x • ↑ in
-                        <span class='untilSelf'></span>
-                        • 👩‍🌾 in <span class='untilBelow'></span>
-                    </p>
                     </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='barnCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='barnOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>🛖 Barn</b><br>
+                        Earns 100 wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span> • 👩‍🌾 in <span class='untilBelow'></span><br>
+                        <i>'Warm place for the sheep at night.'</i>
                     </div>
                 </div>
 
                 <div class="upgrade hiddenupgrade" id="buyPasture">
                     <div>
                     <h1>☘️ Pasture</h1>
-                    <p title="Every 5: 1.25x to this upgrade • Every 15: 1.5x to the previous upgrade"> 
-                        <span class='multi'></span>
-                        x • ↑ in
-                        <span class='untilSelf'></span>
-                        • 🛖 in <span class='untilBelow'></span>
-                    </p>
                     </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='pastureCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='pastureOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>☘️ Pasture</b><br>
+                        Earns 1K wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span> • 🛖 in <span class='untilBelow'></span><br>
+                        <i>'A neighboring pasture.'</i>
                     </div>
                 </div>
 
                 <div class="upgrade hiddenupgrade" id="buyShrine">
                     <div>
                     <h1>⛩️ Shrine</h1>
-                    <p title="Every 5: 1.25x to this upgrade • Every 15: 1.5x to the previous upgrade"> 
-                        <span class='multi'></span>
-                        x • ↑ in
-                        <span class='untilSelf'></span>
-                        • ☘️ in <span class='untilBelow'></span>
-                    </p>
                     </div>
                     <div class="upgradeStats">
                         <p>Cost: <span id='shrineCostDisplay'></span>🪙</p>
                         <p>Owned: <span id='shrineOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>⛩️ Shrine</b><br>
+                        Earns 10K wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span> • ☘️ in <span class='untilBelow'></span><br>
+                        <i>'Long ago, offerings were given to sheep.'</i>
+                    </div>
+                </div>
+
+                <div class="upgrade hiddenupgrade" id="buyBank">
+                    <div>
+                    <h1>🏦 Bank</h1>
+                    </div>
+                    <div class="upgradeStats">
+                        <p>Cost: <span id='bankCostDisplay'></span>🪙</p>
+                        <p>Owned: <span id='bankOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>🏦 Bank</b><br>
+                        Earns 100K wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span> • ⛩️ in <span class='untilBelow'></span><br>
+                        <i>'Sheepy business goes on here...'</i>
+                    </div>
+                </div>
+
+                <div class="upgrade hiddenupgrade" id="buyFactory">
+                    <div>
+                    <h1>🏭 Factory</h1>
+                    </div>
+                    <div class="upgradeStats">
+                        <p>Cost: <span id='factoryCostDisplay'></span>🪙</p>
+                        <p>Owned: <span id='factoryOwned'></span></p>
+                    </div>
+                    <div class="tip">
+                        <b>🏭 Factory</b><br>
+                        Earns 1M wool/s<br>
+                        Multiplier: <span class='multi'></span>x<br>
+                        Buff in <span class='untilSelf'></span> • 🏦 in <span class='untilBelow'></span><br>
+                        <i>'Complicated processes synthesize authentic wool.'</i>
                     </div>
                 </div>
             </section>

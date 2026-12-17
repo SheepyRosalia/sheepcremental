@@ -36,6 +36,18 @@ const game = {
         multiplier: 1,
         unlocked: false,
     },
+    bank: {
+        count: 0,
+        price: 25000000,
+        multiplier: 1,
+        unlocked: false,
+    },
+    factory: {
+        count: 0,
+        price: 320000000,
+        multiplier: 1,
+        unlocked: false,
+    },
 };
 // Variables
         let lastClick = 0
@@ -49,6 +61,8 @@ const game = {
         let barnCostDisplay = document.getElementById('barnCostDisplay');
         let pastureCostDisplay = document.getElementById('pastureCostDisplay');
         let shrineCostDisplay = document.getElementById('shrineCostDisplay');
+        let bankCostDisplay = document.getElementById('bankCostDisplay');
+        let factoryCostDisplay = document.getElementById('factoryCostDisplay');
     // Owned
         let shearsOwned = document.getElementById('shearsOwned');
         let sheepOwned = document.getElementById('sheepOwned');
@@ -56,6 +70,8 @@ const game = {
         let barnOwned = document.getElementById('barnOwned');
         let pastureOwned = document.getElementById('pastureOwned');
         let shrineOwned = document.getElementById('shrineOwned');
+        let bankOwned = document.getElementById('bankOwned');
+        let factoryOwned = document.getElementById('factoryOwned');
     // Constants
         const middleSection = document.getElementById('middleSection');
         const sheepButton = document.getElementById('sheepButton');
@@ -67,6 +83,8 @@ const game = {
         const buyBarn = document.getElementById('buyBarn');
         const buyPasture = document.getElementById('buyPasture');
         const buyShrine = document.getElementById('buyShrine');
+        const buyBank = document.getElementById('buyBank');
+        const buyFactory = document.getElementById('buyFactory');
 
 // Functions
     // Local Storage
@@ -107,6 +125,8 @@ const game = {
             barnCostDisplay.textContent = formatNum(game.barn.price);
             pastureCostDisplay.textContent = formatNum(game.pasture.price);
             shrineCostDisplay.textContent = formatNum(game.shrine.price);
+            bankCostDisplay.textContent = formatNum(game.bank.price);
+            factoryCostDisplay.textContent = formatNum(game.factory.price);
 
             shearsOwned.textContent = formatNum(game.shears.count);
             sheepOwned.textContent = formatNum(game.sheep.count);
@@ -114,17 +134,23 @@ const game = {
             barnOwned.textContent = formatNum(game.barn.count);
             pastureOwned.textContent = formatNum(game.pasture.count);
             shrineOwned.textContent = formatNum(game.shrine.count);
+            bankOwned.textContent = formatNum(game.bank.count);
+            factoryOwned.textContent = formatNum(game.factory.count);
 
             // Show buff
                 updateBuff(game.shepherd, buyShepherd);
                 updateBuff(game.barn, buyBarn);
                 updateBuff(game.pasture, buyPasture);
                 updateBuff(game.shrine, buyShrine);
+                updateBuff(game.bank, buyBank);
+                updateBuff(game.factory, buyFactory);
 
             // Show threshold
                 checkUnlock(game.barn, buyBarn, 5000)
                 checkUnlock(game.pasture, buyPasture, 60000)
                 checkUnlock(game.shrine, buyShrine, 750000)
+                checkUnlock(game.bank, buyBank, 12500000)
+                checkUnlock(game.factory, buyFactory, 160000000)
         };
         const SUFFIXES = [
             '', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc',
@@ -201,6 +227,8 @@ const game = {
             total += 10 * game.barn.count * game.sheep.count * game.barn.multiplier;
             total += 100 * game.pasture.count * game.sheep.count * game.pasture.multiplier;
             total += 1000 * game.shrine.count * game.sheep.count * game.shrine.multiplier;
+            total += 10000 * game.bank.count * game.sheep.count * game.bank.multiplier;
+            total += 100000 * game.factory.count * game.sheep.count * game.factory.multiplier;
             return total;
         };
 
@@ -221,18 +249,12 @@ const game = {
 
     buyShears.onclick = () => purchase(game.shears, 1.5, buyShears);
     buySheep.onclick = () => purchase(game.sheep, 1.5, buySheep, '🐑');
-    buyShepherd.onclick = () => {
-        if (purchase(game.shepherd, 1.35, buyShepherd, '👩‍🌾')) milestones(game.shepherd);
-    };
-    buyBarn.onclick = () => {
-        if (purchase(game.barn, 1.5, buyBarn)) milestones(game.barn, game.shepherd);
-    };
-    buyPasture.onclick = () => {
-        if (purchase(game.pasture, 1.5, buyPasture)) milestones(game.pasture, game.barn);
-    };
-    buyShrine.onclick = () => {
-        if (purchase(game.shrine, 1.5, buyShrine)) milestones(game.shrine, game.pasture);
-    };
+    buyShepherd.onclick = () => { if (purchase(game.shepherd, 1.35, buyShepherd, '👩‍🌾')) milestones(game.shepherd); };
+    buyBarn.onclick = () => { if (purchase(game.barn, 1.5, buyBarn)) milestones(game.barn, game.shepherd); };
+    buyPasture.onclick = () => { if (purchase(game.pasture, 1.5, buyPasture)) milestones(game.pasture, game.barn); };
+    buyShrine.onclick = () => { if (purchase(game.shrine, 1.5, buyShrine)) milestones(game.shrine, game.pasture); };
+    buyBank.onclick = () => { if (purchase(game.bank, 1.5, buyBank)) milestones(game.bank, game.shrine); };
+    buyFactory.onclick = () => { if (purchase(game.factory, 1.5, buyFactory)) milestones(game.factory, game.bank); };
 
     
 
